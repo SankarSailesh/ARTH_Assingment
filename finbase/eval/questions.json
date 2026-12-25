@@ -1,0 +1,9 @@
+[
+ {"q": "What is the minimum FD deposit?", "source": "sample_1.pdf", "must": "1,000"},
+ {"q": "What are the UPI limits after resetting my PIN?", "source": "sample_2.pdf", "must": "5,000"},
+ {"q": "What is the Neo credit card cashback?", "source": "sample_3.pdf", "must": "1%"},
+ {"q": "Is the FinBase savings account zero balance?", "source": "sample_4.pdf", "must": ""},
+ {"q": "What is the foreclosure charge before 24 months?", "source": "sample_5.pdf", "must": "3%"},
+ {"q": "Which documents are accepted for KYC?", "source": "sample_6.pdf", "must": ""},
+ {"q": "Does FinBase offer a 30-year home loan?", "source": null, "must": "couldn't find"}
+]

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinBase Support</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:auto;padding:16px;background:#f3f7f6;color:#10302b}
+h1{color:#0b6e5f}.m{background:#fff;padding:10px 14px;border-radius:8px;margin:8px 0;white-space:pre-wrap}
+.q{background:#0b6e5f;color:#fff;margin-left:20%}form{display:flex;gap:8px}input{flex:1;padding:12px}button{padding:10px 16px}
+details{font-size:14px;margin-top:6px}
+</style>
+<h1>FinBase Support</h1><p>Ask about deposits, UPI, cards, savings, loans or KYC.</p>
+<div id="log"></div>
+<form id="f"><input id="q" required minlength="2" maxlength="500" placeholder="What is the loan foreclosure charge?"><button>Ask</button></form>
+<p><button onclick="location.reload()">New chat</button></p>
+<script>
+const history_=[], add=(t,c="")=>{const d=document.createElement("div");d.className="m "+c;d.textContent=t;log.append(d);return d};
+f.onsubmit=async e=>{e.preventDefault();const question=q.value.trim();if(!question)return;q.value="";add(question,"q");
+const out=add("Searching the documents…"),btn=f.querySelector("button");btn.disabled=true;
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,history:history_})});
+const d=await r.json();if(!r.ok)throw Error(typeof d.detail=="string"?d.detail:"Check your question.");
+out.textContent=d.answer;history_.push(question);
+for(const s of d.sources){const x=document.createElement("details"),h=document.createElement("summary"),p=document.createElement("div");
+h.textContent=`[${s.ref}] ${s.source}, page ${s.page}, ${s.section} (relevance ${s.score})`;p.textContent=s.text;x.append(h,p);out.append(x)}
+}catch(err){out.textContent=err.message}btn.disabled=false;out.scrollIntoView()};
+</script>
